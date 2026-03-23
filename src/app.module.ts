@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import configuration from './config/configuration';
 import { validationSchema } from './config/validation.schema';
 import { MongoDBModule } from './database/mongodb.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -12,6 +14,8 @@ import { MongoDBModule } from './database/mongodb.module';
       validationSchema,
     }),
     MongoDBModule,
+    UsersModule,
+    AuthModule,
   ],
   providers: [],
 })

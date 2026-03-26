@@ -34,6 +34,11 @@ export class User {
   password: string;
 
   @Prop({
+    default: '',
+  })
+  refreshToken: string;
+  
+  @Prop({
     type: String,
     enum: UserRole,
     default: UserRole.USER,

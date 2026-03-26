@@ -8,6 +8,8 @@ export const validationSchema = Joi.object({
 
   JWT_SECRET: Joi.string().required(),
   JWT_EXPIRES_IN: Joi.string().required(),
+  JWT_REFRESH_SECRET: Joi.string().required(),
+  JWT_REFRESH_EXPIRES_IN: Joi.string().required(),
   FRONTEND_URL: Joi.string().uri().optional(),
 
   NODE_ENV: Joi.string()

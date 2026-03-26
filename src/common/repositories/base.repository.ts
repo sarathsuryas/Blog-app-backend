@@ -35,13 +35,13 @@ export class BaseRepository<T extends Document> implements IBaseRepository<T> {
   async updateOne(
     filter: QueryFilter<T>,
     update: UpdateQuery<T>,
-    options: QueryOptions = { new: true },
+    options: QueryOptions = { returnDocument: 'after' } ,
   ): Promise<T | null> {
     return this.model.findOneAndUpdate(filter, update, options).exec();
   }
 
   async updateById(id: string, update: UpdateQuery<T>): Promise<T | null> {
-    return this.model.findByIdAndUpdate(id, update, { new: true }).exec();
+    return this.model.findByIdAndUpdate(id, update, { returnDocument: 'after' }).exec();
   }
 
   async deleteOne(filter: QueryFilter<T>): Promise<boolean> {

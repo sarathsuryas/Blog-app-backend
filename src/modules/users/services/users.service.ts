@@ -17,6 +17,10 @@ export class UsersService implements IUsersService {
     });
   }
 
+  findById(id: string): Promise<UserDocument | null> {
+    return this.usersRepository.findById(id);
+  }
+
   createUser(input: {
     name: string;
     email: string;
@@ -26,6 +30,15 @@ export class UsersService implements IUsersService {
       ...input,
       email: input.email.toLowerCase().trim(),
       name: input.name.trim(),
+    });
+  }
+
+  updateRefreshToken(
+    userId: string,
+    refreshToken: string | null,
+  ): Promise<UserDocument | null> {
+    return this.usersRepository.updateById(userId, {
+      refreshToken,
     });
   }
 }
